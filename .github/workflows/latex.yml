@@ -1,0 +1,51 @@
+
+name: Generate Resume PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Vipul_Saini_FullStack.tex'
+      - '*.tex'
+      - '*.cls'
+      - '*.sty'
+      - '*.bib'
+      - 'images/**'
+      - '**/*.png'
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '.github/workflows/latex.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX resume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Vipul_Saini_FullStack.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Commit generated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add Vipul_Saini_FullStack.pdf
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update resume PDF"
+            git push
+          else
+            echo "PDF is already up to date."
+          fi
