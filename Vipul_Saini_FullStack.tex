@@ -1,0 +1,125 @@
+%%%%%%%%%%%%%%%%%
+% Personal CV for Vipul Saini, created with AltaCV v1.1.5 by LianTze Lim.
+%
+%% It may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2003/12/01 or later.
+%%%%%%%%%%%%%%%%
+
+%% If you are using \orcid or academicons
+%% icons, make sure you have the academicons
+%% option here, and compile with XeLaTeX
+%% or LuaLaTeX.
+% \documentclass[10pt,a4paper,academicons]{altacv}
+
+%% Use the "normalphoto" option if you want a normal photo instead of cropped to a circle
+% \documentclass[10pt,a4paper,normalphoto]{altacv}
+
+\documentclass[10pt,a4paper,ragged2e]{altacv}
+
+%% AltaCV uses the fontawesome and academicon fonts
+%% and packages.
+%% See texdoc.net/pkg/fontawecome and http://texdoc.net/pkg/academicons for full list of symbols. You MUST compile with XeLaTeX or LuaLaTeX if you want to use academicons.
+
+% Change the page layout if you need to
+\geometry{left=2cm,right=2cm,top=1.25cm,bottom=1.25cm}
+
+% Change the font if you want to, depending on whether
+% you're using pdflatex or xelatex/lualatex
+\ifxetexorluatex
+  % If using xelatex or lualatex:
+  \setmainfont{Carlito}
+\else
+  % If using pdflatex:
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[default]{lato}
+\fi
+
+% Change the colours if you want to
+\definecolor{VividPurple}{HTML}{000000}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{2E2E2E}
+\colorlet{heading}{VividPurple}
+\colorlet{accent}{VividPurple}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+% Change the bullets for itemize and rating marker
+% for \cvskill if you want to
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\usepackage[hidelinks,pdftitle={Vipul Saini - Full Stack Resume},pdfauthor={Vipul Saini}]{hyperref}
+
+\begin{document}
+\name{Vipul Saini}
+\tagline{Software Developer}
+\personalinfo{%
+  % Not all of these are required!
+  % You can add your own with \printinfo{symbol}{detail}
+  \email{kvipul.saini@gmail.com}
+  \phone{+917597677900}
+%  \mailaddress{Address, Street, 00000 County}
+  \location{Gurugram, India}
+  \linkedin{https://linkedin.com/in/sainivipul}
+
+}
+
+\makecvheader
+
+\AtBeginEnvironment{itemize}{\small}
+\setlist[itemize]{nosep,topsep=2pt,partopsep=0pt,parsep=0pt,after=\vspace{2pt}}
+
+\cvsection{Professional Summary}
+
+{\small
+AI-focused Analyst Developer with 4+ years building enterprise and fintech solutions across Generative AI, .NET, Angular, microservices, and Azure. Experienced with LLMs, RAG, Azure OpenAI, full-stack development, REST APIs, data performance, security, and cloud delivery.\par
+}
+
+\cvsection{Technical Skills}
+\begin{itemize}
+\item \textbf{AI:} Generative AI, LLMs, RAG, prompt engineering, AI agents, Azure OpenAI.
+\item \textbf{Backend:} C\#, .NET 8/9, ASP.NET Core/MVC, Web API, Minimal APIs, Entity Framework Core, Dapper, ADO.NET, microservices, REST APIs.
+\item \textbf{Frontend:} Angular 18, TypeScript, JavaScript, React.js, HTML5, CSS3, Tailwind CSS.
+\item \textbf{Data and messaging:} SQL Server, T-SQL, Redis, Kafka, RabbitMQ.
+\item \textbf{Cloud and delivery:} Azure, App Service, Functions, API Management, Key Vault, AKS, Docker, Kubernetes, TeamCity, SonarQube, Git, GitHub, Azure DevOps, CI/CD.
+\item \textbf{Architecture and security:} System design, software architecture, JWT, OAuth 2.0, Microsoft Entra ID, API security, performance optimization, financial services.
+\end{itemize}
+
+\cvsection{Experience}
+
+\cvevent{ANALYST DEVELOPER SPECIALIST}{FNZ}{December 2025 -- Present}{Gurugram, India}
+\begin{itemize}
+\item Contributed to FNZOneX wealth workflows spanning onboarding, accounts, portfolios, trading, cash movements, transfers, reporting, and tax processing.
+\item Developed C\#/.NET REST APIs and OPAPI integrations, handling contracts, routing, validation, authentication, authorization, and versioning.
+\item Built SQL Server procedures, functions, views, and data-access components; supported background processing, reconciliation, and notifications.
+\item Developed AI-enabled knowledge retrieval and automation with LLMs, RAG, and Azure OpenAI; contributed reusable platform capabilities and followed GitHub Enterprise, Azure DevOps, Swagger/NSwag, and code-review practices.
+\end{itemize}
+
+\divider
+
+\cvevent{SOFTWARE DEVELOPER II}{Fareportal}{March 2025 -- December 2025}{Gurugram, India}
+\begin{itemize}
+\item Delivered REST APIs and Angular 18+ applications with .NET Core microservices for OTA integrations, reservations, scheduling, and background services.
+\item Added caching for booking and rule engines, improving UI responsiveness and increasing booking throughput by approximately 30\%.
+\item Optimized .NET and SQL Server workflows and applied JWT security practices, improving security and reducing log overhead.
+\end{itemize}
+
+\divider
+
+\cvevent{SOFTWARE DEVELOPER II}{Amdocs}{July 2022 -- February 2025}{Gurugram, India}
+\begin{itemize}
+\item Built .NET microservices, secure REST APIs, and Angular/React applications for B2B and B2C telecom solutions.
+\item Improved UI performance and user engagement by approximately 40\% through intuitive, high-performance frontend design.
+\item Led end-to-end feature development, contributed to architecture and technical design, mentored junior developers, and deployed Dockerized applications to OpenShift through Jenkins CI/CD.
+\end{itemize}
+
+\clearpage
+\input{resume_sections}
+
+\end{document}
